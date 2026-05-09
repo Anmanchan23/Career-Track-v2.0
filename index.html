@@ -1,0 +1,1786 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Amala · Upskilling & Career Track</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:        #FAFAF7;
+    --bg-tint:   #F2F1EC;
+    --surface:   #FFFFFF;
+    --line:      #E7E5DF;
+    --line-soft: #EFEDE7;
+    --ink:       #14181D;
+    --ink-2:     #3A4048;
+    --ink-3:     #6B7280;
+    --ink-4:     #9AA0A8;
+
+    --slate-900: #0F1419;
+    --slate-800: #1A2027;
+    --slate-700: #2A3038;
+    --slate-500: #6B7280;
+
+    --indigo:    oklch(0.45 0.14 270);
+    --indigo-2:  oklch(0.55 0.14 270);
+    --indigo-tint: oklch(0.96 0.025 270);
+    --teal:      oklch(0.58 0.09 195);
+    --teal-tint: oklch(0.96 0.02 195);
+
+    --green:     oklch(0.62 0.12 150);
+    --green-tint: oklch(0.95 0.04 150);
+    --blue:      oklch(0.58 0.13 245);
+    --blue-tint: oklch(0.96 0.03 245);
+    --amber:     oklch(0.7 0.13 70);
+    --amber-tint: oklch(0.96 0.04 70);
+    --rose:      oklch(0.6 0.13 20);
+
+    --r-card:   12px;
+    --r-ctrl:   8px;
+    --r-pill:   999px;
+
+    --shadow-1: 0 1px 0 rgba(20,24,29,0.04), 0 1px 2px rgba(20,24,29,0.04);
+    --shadow-2: 0 1px 0 rgba(20,24,29,0.04), 0 4px 14px rgba(20,24,29,0.06);
+    --shadow-3: 0 8px 28px rgba(20,24,29,0.10);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  button { font-family: inherit; cursor: pointer; }
+  input, textarea, select { font-family: inherit; }
+
+  /* App shell */
+  .app {
+    display: grid;
+    grid-template-columns: 248px 1fr;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky; top: 0;
+    height: 100vh;
+    background: var(--slate-900);
+    color: #E5E7EB;
+    display: flex; flex-direction: column;
+    padding: 22px 16px;
+    border-right: 1px solid #000;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 22px; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--indigo-2), var(--teal));
+    display: grid; place-items: center;
+    color: #fff; font-weight: 700; font-size: 13px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12);
+  }
+  .brand-meta .b1 { font-size: 13px; font-weight: 600; color: #fff; letter-spacing: -0.01em; }
+  .brand-meta .b2 { font-size: 11px; color: #8B95A1; margin-top: 1px; }
+
+  .side-section-label {
+    font-size: 10.5px;
+    color: #6B7280;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 14px 10px 8px;
+    font-weight: 600;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 12px;
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: transparent;
+    border: 0;
+    color: #C7CCD3;
+    font-size: 13.5px;
+    font-weight: 500;
+    text-align: left;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.04); color: #fff; }
+  .nav-item.active {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+  }
+  .nav-item .ic { width: 18px; height: 18px; opacity: 0.85; flex-shrink: 0; }
+  .nav-item .count {
+    margin-left: auto;
+    font-size: 11px;
+    background: rgba(255,255,255,0.08);
+    padding: 1px 7px;
+    border-radius: 999px;
+    color: #C7CCD3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .side-foot { margin-top: auto; padding: 12px 10px; }
+  .sprint-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .sprint-card .lbl { font-size: 10.5px; color: #8B95A1; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+  .sprint-card .ttl { font-size: 13px; font-weight: 600; color: #fff; margin-top: 4px; }
+  .sprint-card .meta { font-size: 11.5px; color: #8B95A1; margin-top: 2px; }
+  .sprint-bar { height: 4px; background: rgba(255,255,255,0.08); border-radius: 999px; margin-top: 10px; overflow: hidden; }
+  .sprint-bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--indigo-2), var(--teal)); border-radius: 999px; }
+
+  /* Cat animations */
+  @keyframes cat-breathe  { 0%,100%{transform:scaleY(1)}  50%{transform:scaleY(0.93)} }
+  @keyframes cat-tail     { 0%,100%{transform:rotate(-18deg) translateX(0)} 50%{transform:rotate(18deg) translateX(2px)} }
+  @keyframes cat-tail-fast{ 0%,100%{transform:rotate(-28deg)} 50%{transform:rotate(28deg)} }
+  @keyframes cat-bounce   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+  @keyframes cat-dance    { 0%{transform:rotate(-6deg) translateY(0)} 25%{transform:rotate(6deg) translateY(-4px)} 50%{transform:rotate(-6deg) translateY(0)} 75%{transform:rotate(6deg) translateY(-4px)} 100%{transform:rotate(-6deg) translateY(0)} }
+  @keyframes cat-zzz      { 0%{opacity:0;transform:translate(0,0) scale(0.5)} 30%{opacity:1} 100%{opacity:0;transform:translate(8px,-14px) scale(1)} }
+  @keyframes star-pop     { 0%{opacity:0;transform:scale(0) rotate(0deg)} 40%{opacity:1;transform:scale(1.2) rotate(180deg)} 70%{opacity:1;transform:scale(1) rotate(360deg)} 100%{opacity:0;transform:scale(0.5) rotate(360deg)} }
+  .cat-wrap { padding: 10px 12px 6px; display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .cat-mood { font-size:9.5px; color:rgba(255,255,255,0.35); text-transform:uppercase; letter-spacing:0.1em; font-weight:600; }
+
+  /* Main */
+  .main {
+    min-width: 0;
+    display: flex; flex-direction: column;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(250,250,247,0.85);
+    backdrop-filter: saturate(140%) blur(8px);
+    -webkit-backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 32px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .crumb { font-size: 12px; color: var(--ink-3); }
+  .crumb b { color: var(--ink); font-weight: 600; }
+  .topbar .spacer { flex: 1; }
+  .topbar .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 5px 10px; border-radius: 999px;
+    font-size: 12px; color: var(--ink-2);
+  }
+  .topbar .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+  .page { padding: 28px 32px 80px; max-width: 1240px; }
+
+  /* Page header */
+  .page-h {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 24px; flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .page-h .eyebrow {
+    font-size: 11.5px; color: var(--ink-3);
+    text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .page-h h1 {
+    margin: 0;
+    font-size: 28px; line-height: 1.15;
+    font-weight: 600; letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .page-h .sub { color: var(--ink-3); margin-top: 6px; font-size: 14px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 34px; padding: 0 13px;
+    border-radius: var(--r-ctrl);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px; font-weight: 500;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: #D5D2C9; background: #FAFAF7; }
+  .btn-primary {
+    background: var(--ink); border-color: var(--ink); color: #fff;
+  }
+  .btn-primary:hover { background: #2A3038; border-color: #2A3038; }
+  .btn-accent {
+    background: var(--indigo); border-color: var(--indigo); color: #fff;
+  }
+  .btn-accent:hover { background: var(--indigo-2); border-color: var(--indigo-2); }
+  .btn-ghost { background: transparent; border-color: transparent; }
+  .btn-ghost:hover { background: var(--bg-tint); border-color: var(--line); }
+  .btn-sm { height: 28px; padding: 0 10px; font-size: 12px; border-radius: 6px; }
+
+  /* Win banner */
+  .win-banner {
+    background: linear-gradient(135deg, #14181D 0%, #1F2630 60%, #2A3340 100%);
+    border-radius: 14px;
+    padding: 22px 24px;
+    color: #fff;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 22px;
+    align-items: center;
+    position: relative; overflow: hidden;
+    box-shadow: var(--shadow-2);
+  }
+  .win-banner::before {
+    content: ""; position: absolute; right: -40px; top: -60px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle at center, oklch(0.55 0.14 270 / 0.35), transparent 65%);
+    pointer-events: none;
+  }
+  .win-banner::after {
+    content: ""; position: absolute; right: 80px; bottom: -100px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle at center, oklch(0.6 0.1 195 / 0.25), transparent 65%);
+    pointer-events: none;
+  }
+  .win-icon {
+    width: 44px; height: 44px; border-radius: 11px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+  .win-text { position: relative; z-index: 1; min-width: 0; }
+  .win-text .lbl {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: #A8AFBA; font-weight: 600; margin-bottom: 4px;
+  }
+  .win-text .ttl {
+    font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
+  }
+  .win-text .ttl em { font-style: normal; color: #fff; }
+  .win-text .meta {
+    font-size: 12.5px; color: #8B95A1; margin-top: 4px;
+  }
+  .win-cta { position: relative; z-index: 1; display: flex; gap: 8px; }
+  .win-cta .btn {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.15);
+    color: #fff;
+  }
+  .win-cta .btn:hover { background: rgba(255,255,255,0.14); }
+
+  /* Stat strip */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 18px 0 22px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    padding: 14px 16px;
+  }
+  .stat .lbl { font-size: 11.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+  .stat .val {
+    font-size: 22px; font-weight: 600; letter-spacing: -0.02em;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .delta { font-size: 11.5px; margin-top: 2px; color: var(--ink-3); }
+  .stat .delta.up { color: var(--green); }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-1);
+  }
+  .card-h {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line-soft);
+    gap: 12px;
+  }
+  .card-h .ttl { font-size: 14px; font-weight: 600; letter-spacing: -0.005em; }
+  .card-h .sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .card-h .right { display: flex; gap: 8px; align-items: center; }
+  .card-body { padding: 8px 8px; }
+  .card-body.flush { padding: 0; }
+  .card-body.pad { padding: 18px; }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 16px;
+  }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  /* Task list */
+  .task-row {
+    display: grid;
+    grid-template-columns: 22px 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 10px;
+    border-radius: 8px;
+    transition: background 0.15s;
+  }
+  .task-row:hover { background: var(--bg-tint); }
+  .task-row + .task-row { border-top: 1px solid var(--line-soft); }
+  .checkbox {
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid #C8C5BC;
+    background: #fff;
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .checkbox:hover { border-color: var(--ink-2); }
+  .checkbox.done { background: var(--ink); border-color: var(--ink); }
+  .checkbox.done svg { color: #fff; }
+  .checkbox.partial { background: #fff; border-color: var(--blue); }
+  .checkbox.partial::after { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--blue); }
+
+  .task-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .task-title.done { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .task-meta {
+    display: flex; gap: 8px; align-items: center;
+    font-size: 11.5px; color: var(--ink-3); margin-top: 3px;
+  }
+  .task-meta .sep { width: 3px; height: 3px; border-radius: 50%; background: #D5D2C9; }
+
+  /* Status badge / dropdown */
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 9px 3px 8px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .status-pill .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .status-pill svg { opacity: 0.5; }
+  .status-todo  { background: #F2F1EC; color: #4A5058; border-color: var(--line); }
+  .status-todo .dot { background: #6B7280; }
+  .status-prog  { background: var(--blue-tint); color: oklch(0.42 0.13 245); border-color: oklch(0.88 0.04 245); }
+  .status-prog .dot { background: var(--blue); }
+  .status-done  { background: var(--green-tint); color: oklch(0.42 0.12 150); border-color: oklch(0.88 0.04 150); }
+  .status-done .dot { background: var(--green); }
+  .status-block { background: oklch(0.96 0.04 20); color: oklch(0.45 0.13 20); border-color: oklch(0.88 0.05 20); }
+  .status-block .dot { background: var(--rose); }
+
+  /* Status dropdown menu */
+  .menu-wrap { position: relative; }
+  .menu {
+    position: absolute; top: 100%; right: 0; margin-top: 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow-3);
+    padding: 4px;
+    min-width: 160px;
+    z-index: 10;
+  }
+  .menu-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 7px 10px; border-radius: 6px;
+    font-size: 12.5px; color: var(--ink-2);
+    cursor: pointer;
+    border: 0; background: transparent; width: 100%; text-align: left;
+  }
+  .menu-item:hover { background: var(--bg-tint); }
+  .menu-item .dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  /* Progress bar */
+  .pbar {
+    height: 8px;
+    background: var(--bg-tint);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--line-soft);
+  }
+  .pbar > i {
+    display: block; height: 100%;
+    background: var(--ink);
+    border-radius: 999px;
+    transition: width 0.4s cubic-bezier(.2,.8,.2,1);
+  }
+  .pbar.indigo > i { background: var(--indigo); }
+  .pbar.teal > i { background: var(--teal); }
+  .pbar.green > i { background: var(--green); }
+  .pbar.amber > i { background: var(--amber); }
+
+  /* Target row */
+  .target-row { padding: 14px 16px; }
+  .target-row + .target-row { border-top: 1px solid var(--line-soft); }
+  .target-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 12px;
+  }
+  .target-head .name { font-size: 13.5px; font-weight: 500; }
+  .target-head .num { font-size: 12.5px; color: var(--ink-3); }
+  .target-head .num b { color: var(--ink); font-weight: 600; }
+  .target-foot {
+    display: flex; justify-content: space-between;
+    margin-top: 8px;
+    font-size: 11.5px; color: var(--ink-3);
+  }
+
+  /* Quick capture */
+  .qc-wrap {
+    padding: 16px 18px;
+  }
+  .qc-textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    resize: vertical;
+    min-height: 88px;
+    background: var(--bg);
+    color: var(--ink);
+    transition: border 0.15s, background 0.15s;
+  }
+  .qc-textarea:focus {
+    outline: none;
+    border-color: var(--ink);
+    background: #fff;
+  }
+  .qc-toolbar {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .qc-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .qc-tag:hover { background: var(--bg-tint); }
+  .qc-tag.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .note-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    padding: 11px 18px;
+    align-items: flex-start;
+    border-top: 1px solid var(--line-soft);
+  }
+  .note-row:hover { background: var(--bg-tint); }
+  .note-tag-chip {
+    font-size: 10.5px;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: var(--bg-tint);
+    color: var(--ink-2);
+    margin-top: 1px;
+  }
+  .note-tag-chip.lead   { background: var(--indigo-tint); color: oklch(0.4 0.14 270); }
+  .note-tag-chip.link   { background: var(--teal-tint); color: oklch(0.42 0.09 195); }
+  .note-tag-chip.idea   { background: var(--amber-tint); color: oklch(0.45 0.13 70); }
+  .note-tag-chip.other  { background: var(--bg-tint); color: var(--ink-2); }
+  .note-body {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+    word-break: break-word;
+  }
+  .note-meta { font-size: 11.5px; color: var(--ink-3); margin-top: 3px; }
+
+  /* Snippet preview cards */
+  .snippet {
+    display: flex; flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    padding: 18px;
+    box-shadow: var(--shadow-1);
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+  }
+  .snippet:hover {
+    border-color: #D5D2C9;
+    box-shadow: var(--shadow-2);
+    transform: translateY(-1px);
+  }
+  .snippet .eyebrow {
+    font-size: 11px; font-weight: 600;
+    color: var(--ink-3);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .snippet .ttl {
+    font-size: 16px; font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 8px 0 4px;
+  }
+  .snippet .body {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    flex: 1;
+  }
+  .snippet .deeplink {
+    align-self: flex-start;
+    margin-top: 14px;
+    display: inline-flex; align-items: center; gap: 5px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--indigo);
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+  }
+  .snippet .deeplink:hover { color: var(--indigo-2); text-decoration: underline; text-underline-offset: 3px; }
+
+  .snippet-mini-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .snippet-mini-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--line-soft);
+    font-size: 12.5px;
+  }
+  .snippet-mini-row .lbl { color: var(--ink); font-weight: 500; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .snippet-mini-row .v { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+  /* Confidence stars */
+  .stars {
+    display: inline-flex; gap: 3px;
+    cursor: pointer;
+  }
+  .star {
+    width: 18px; height: 18px;
+    color: #D5D2C9;
+    transition: color 0.15s, transform 0.1s;
+  }
+  .star.filled { color: var(--amber); }
+  .star:hover { transform: scale(1.15); }
+
+  /* Skill bar */
+  .skill {
+    display: grid;
+    grid-template-columns: 18px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 0;
+  }
+  .skill + .skill { border-top: 1px solid var(--line-soft); }
+  .skill .name { font-size: 13px; font-weight: 500; }
+  .skill .meta { font-size: 11.5px; color: var(--ink-3); }
+  .skill-meter {
+    height: 6px; width: 110px;
+    background: var(--bg-tint); border-radius: 999px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .skill-meter > i { display: block; height: 100%; background: var(--ink); border-radius: 999px; }
+
+  /* Role card */
+  .role-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-1);
+  }
+  .role-head {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--line-soft);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: start;
+  }
+  .role-head .org { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+  .role-head .ttl { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; margin-top: 2px; }
+  .role-head .tags { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px; padding: 3px 8px; border-radius: 999px;
+    background: var(--bg-tint); color: var(--ink-2); font-weight: 500;
+    border: 1px solid var(--line-soft);
+  }
+  .role-fit {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .role-fit .lbl { font-size: 10.5px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+  .role-fit .val { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .role-fit .val small { font-size: 12px; color: var(--ink-3); font-weight: 500; }
+
+  .role-body { padding: 16px 20px 20px; }
+  .role-grid {
+    display: grid; grid-template-columns: 1.3fr 1fr;
+    gap: 24px;
+  }
+  .role-section-h {
+    font-size: 11px; color: var(--ink-3);
+    text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .conf-block {
+    background: var(--bg);
+    border: 1px solid var(--line-soft);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .conf-row { display: flex; align-items: center; justify-content: space-between; }
+  .conf-label { font-size: 13px; font-weight: 500; }
+  .conf-cap { font-size: 11.5px; color: var(--ink-3); margin-top: 8px; font-style: italic; }
+
+  /* Market article card */
+  .market-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-1);
+    transition: all 0.18s;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .market-card:hover {
+    border-color: #D5D2C9;
+    box-shadow: var(--shadow-2);
+    transform: translateY(-1px);
+  }
+  .market-thumb {
+    height: 96px;
+    background: linear-gradient(135deg, var(--bg-tint), #E7E5DF);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .market-thumb.t-trend { background: linear-gradient(135deg, oklch(0.96 0.025 270), oklch(0.92 0.05 270)); }
+  .market-thumb.t-salary { background: linear-gradient(135deg, oklch(0.96 0.04 150), oklch(0.92 0.07 150)); }
+  .market-thumb.t-hiring { background: linear-gradient(135deg, oklch(0.96 0.04 70), oklch(0.92 0.06 70)); }
+  .market-thumb.t-stack { background: linear-gradient(135deg, oklch(0.96 0.025 195), oklch(0.92 0.04 195)); }
+  .market-thumb.t-strategy { background: linear-gradient(135deg, oklch(0.96 0.02 20), oklch(0.93 0.04 20)); }
+  .market-thumb svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.5; }
+  .market-thumb .pill {
+    position: absolute; top: 12px; left: 12px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(20,24,29,0.06);
+    padding: 3px 9px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 600; color: var(--ink-2);
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .market-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+  .market-meta { font-size: 11.5px; color: var(--ink-3); display: flex; align-items: center; gap: 8px; }
+  .market-meta .src { font-weight: 500; color: var(--ink-2); }
+  .market-card .ttl { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin: 6px 0 6px; line-height: 1.3; }
+  .market-card .snip { font-size: 13px; color: var(--ink-2); line-height: 1.55; flex: 1; }
+  .market-card .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+  .market-card .source-link { color: var(--indigo); font-size: 12.5px; font-weight: 500; text-decoration: none; }
+  .market-card .source-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .market-card .save-btn {
+    width: 28px; height: 28px; border-radius: 6px;
+    background: transparent; border: 1px solid var(--line);
+    display: grid; place-items: center; color: var(--ink-3);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .market-card .save-btn:hover { background: var(--bg-tint); color: var(--ink); }
+  .market-card .save-btn.saved { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  /* Filters */
+  .filter-bar {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 18px;
+    align-items: center;
+  }
+  .filter-search {
+    flex: 1; min-width: 200px;
+    position: relative;
+  }
+  .filter-search input {
+    width: 100%;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0 12px 0 36px;
+    font-size: 13px;
+    background: var(--surface);
+    color: var(--ink);
+    transition: border 0.15s;
+  }
+  .filter-search input:focus { outline: none; border-color: var(--ink); }
+  .filter-search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--ink-3); }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip:hover { background: var(--bg-tint); }
+  .chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .chip .count {
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-3); font-weight: 500;
+  }
+  .chip.active .count { color: rgba(255,255,255,0.6); }
+
+  /* Bottom nav (mobile) */
+  .bottom-nav { display: none; }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: #fff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+    box-shadow: var(--shadow-3);
+    z-index: 100;
+    display: flex; align-items: center; gap: 8px;
+    animation: slideUp 0.25s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes slideUp { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+  /* Slider */
+  input[type="range"].conf-slider {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 6px; background: var(--bg-tint);
+    border-radius: 999px;
+    outline: none; margin-top: 12px;
+  }
+  input[type="range"].conf-slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px solid #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    cursor: pointer;
+  }
+  input[type="range"].conf-slider::-moz-range-thumb {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px solid #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    cursor: pointer;
+  }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 880px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .topbar { padding: 12px 18px; }
+    .page { padding: 18px 18px 100px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .role-grid { grid-template-columns: 1fr; }
+    .role-head { grid-template-columns: 1fr; }
+    .role-fit { text-align: left; }
+    .win-banner { grid-template-columns: 1fr; padding: 18px; }
+    .win-banner .win-cta { width: 100%; }
+    .win-banner .win-cta .btn { flex: 1; justify-content: center; }
+    .page-h h1 { font-size: 23px; }
+
+    .bottom-nav {
+      display: flex;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: saturate(140%) blur(12px);
+      -webkit-backdrop-filter: saturate(140%) blur(12px);
+      border-top: 1px solid var(--line);
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      z-index: 20;
+      gap: 4px;
+    }
+    .bn-item {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 8px 4px;
+      border-radius: 10px;
+      color: var(--ink-3);
+      font-size: 10.5px; font-weight: 500;
+      transition: all 0.15s;
+    }
+    .bn-item.active { color: var(--ink); }
+    .bn-item.active .bn-ic-wrap { background: var(--ink); color: #fff; }
+    .bn-ic-wrap {
+      width: 38px; height: 28px;
+      border-radius: 999px;
+      display: grid; place-items: center;
+      transition: all 0.2s;
+    }
+  }
+  @media (max-width: 520px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .page { padding: 14px 14px 100px; }
+    .topbar { padding: 10px 14px; }
+    .role-head .role-fit .val { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#0F1419">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0F1419"/>
+    <rect x="380" y="240" width="440" height="320" rx="40" fill="none" stroke="url(#g)" stroke-width="6"/>
+    <text x="600" y="445" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="180" fill="url(#g)">A</text>
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#6B5BD6"/>
+        <stop offset="1" stop-color="#3FA8B8"/>
+      </linearGradient>
+    </defs>
+  </svg>
+</template>
+<div id="root"></div>
+
+<!-- Firebase — no crossorigin, avoids CORS on hard refresh -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<!-- React + Babel — no integrity hash, no crossorigin -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.0/babel.min.js"></script>
+<script>
+/* Firebase config + seed data — plain JS, no JSX */
+firebase.initializeApp({
+  apiKey:"AIzaSyAGnh29x7v-w_qK6P43TjICK8vN3ulgpPc",
+  authDomain:"career-skill-track.firebaseapp.com",
+  projectId:"career-skill-track",
+  storageBucket:"career-skill-track.firebasestorage.app",
+  messagingSenderId:"99098907627",
+  appId:"1:99098907627:web:043ef53b083115e2b97fae"
+});
+
+window.SEED_SPRINTS=[{id:"s1",name:"3-Week Sprint v2",label:"Week 1 \u00b7 Cut & Commit",dateRange:"May 5 \u2192 May 25, 2026",week1Label:"Week 1 \u00b7 Cut & Commit",week2Label:"Week 2 \u00b7 Build, Sharply",week3Label:"Week 3 \u00b7 Five Deep",tasks:[
+  {id:"T-001",title:"Pick the 4 hero projects by recruiter logic",week:1,status:"done",est_hours:1,due_date:"2026-05-06",category:"Portfolio",notes:"Oracle Cards, Children's Book, 33 West chosen."},
+  {id:"T-002",title:"Captain Baker \u2014 rebuild scope or cut",week:1,status:"done",est_hours:4,due_date:"2026-05-07",category:"Portfolio",notes:"Decision: rebuild."},
+  {id:"T-003",title:"Reach out to 3 past clients for testimonials",week:1,status:"in_progress",est_hours:1,due_date:"2026-05-08",category:"Outreach",notes:"Sent to Captain Baker, Vertex Vega, Cre-Aid."},
+  {id:"T-004",title:"Audit 4 hero projects against consistency checklist",week:1,status:"in_progress",est_hours:2,due_date:"2026-05-09",category:"Portfolio",notes:""},
+  {id:"T-005",title:"Write the visual signature paragraph",week:1,status:"todo",est_hours:1,due_date:"2026-05-10",category:"Positioning",notes:""},
+  {id:"T-006",title:"Rewrite About \u2014 lead with positioning not credentials",week:1,status:"todo",est_hours:1,due_date:"2026-05-10",category:"Positioning",notes:""},
+  {id:"T-007",title:"Sunday read-through with hero-only deck",week:1,status:"todo",est_hours:0.75,due_date:"2026-05-11",category:"Review",notes:""},
+  {id:"T-008",title:"Behance \u2014 publish all 4 projects with outcome-led context",week:2,status:"todo",est_hours:6,due_date:"2026-05-14",category:"Channels",notes:""},
+  {id:"T-009",title:"Personal site on Framer + custom domain",week:2,status:"todo",est_hours:6,due_date:"2026-05-15",category:"Channels",notes:"amalartz.com if available."},
+  {id:"T-010",title:"LinkedIn rewrite \u2014 headline, About, Featured",week:2,status:"todo",est_hours:1,due_date:"2026-05-15",category:"Channels",notes:""},
+  {id:"T-011",title:"Fiverr \u2014 publish 2 illustration-led gigs",week:2,status:"todo",est_hours:3,due_date:"2026-05-16",category:"Channels",notes:"Portrait $40-80. Brand identity $150-300."},
+  {id:"T-012",title:"Draft POV post: Indian D2C maximalism thesis",week:2,status:"todo",est_hours:3,due_date:"2026-05-17",category:"Content",notes:""},
+  {id:"T-013",title:"Friend test \u2014 send portfolio for feedback",week:2,status:"todo",est_hours:0.5,due_date:"2026-05-18",category:"Review",notes:""},
+  {id:"T-014",title:"Submit 5 tailored applications \u2014 Talented, Codesign, Pratham",week:3,status:"todo",est_hours:6,due_date:"2026-05-22",category:"Applications",notes:"60-90 min per application."},
+  {id:"T-015",title:"Direct LinkedIn outreach to 5 D2C brand managers",week:3,status:"todo",est_hours:2,due_date:"2026-05-22",category:"Outreach",notes:""},
+  {id:"T-016",title:"Publish POV post on Instagram + LinkedIn",week:3,status:"todo",est_hours:1,due_date:"2026-05-21",category:"Content",notes:""},
+  {id:"T-017",title:"Send 5 narrow Upwork proposals",week:3,status:"todo",est_hours:2.5,due_date:"2026-05-23",category:"Applications",notes:""},
+  {id:"T-018",title:"Confirm 3 references \u2014 client, collaborator, professional",week:3,status:"todo",est_hours:1,due_date:"2026-05-24",category:"Outreach",notes:""},
+  {id:"T-019",title:"Set salary anchors \u2014 full-time, retainer, project minimum",week:3,status:"todo",est_hours:0.5,due_date:"2026-05-24",category:"Strategy",notes:""},
+]}];
+
+window.SEED_TARGETS=[
+  {id:"M-001",title:"Tailored applications submitted",target:5,achieved:1,unit:"apps",accent:"indigo",blurb:"Quality > spray."},
+  {id:"M-002",title:"Direct D2C brand outreach",target:5,achieved:0,unit:"messages",accent:"teal",blurb:"Brand Manager / Head of Brand."},
+  {id:"M-003",title:"Hero portfolio projects shipped",target:4,achieved:2,unit:"projects",accent:"ink",blurb:"Oracle Cards live; Children's Book live."},
+  {id:"M-004",title:"Recruiter screen calls",target:1,achieved:0,unit:"calls",accent:"amber",blurb:"Stretch goal."},
+  {id:"M-005",title:"Behance saves & appreciations",target:25,achieved:7,unit:"actions",accent:"green",blurb:"Non-friend signal only."},
+];
+
+window.SEED_NOTES=[
+  {id:"N-001",body:"Plix dropped a new illustrated wellness range \u2014 visual lead seems freshly hired. Worth pinging.",tag:"lead",created_at:"2026-05-04T19:42",source_url:"https://www.instagram.com/plix.life/"},
+  {id:"N-002",body:"Talented studio listed a Senior Brand Designer role. Closes May 30.",tag:"lead",created_at:"2026-05-04T11:08",source_url:"https://talented.agency/careers"},
+  {id:"N-003",body:"Oracle deck case study should open with card back pattern \u2014 reads 3x stronger on Behance.",tag:"idea",created_at:"2026-05-03T22:15",source_url:""},
+  {id:"N-004",body:"Pickle Yolk Books \u2014 open call for illustrators for Q3 2026 picture book commissions.",tag:"link",created_at:"2026-05-03T09:30",source_url:"https://x.com/pickleyolkbooks"},
+];
+
+window.SEED_MARKET=[
+  {id:"MK-001",title:"Indian D2C brand spend on illustrated content up ~34% YoY",snippet:"Indie wellness, F&B, and beauty brands are shifting toward commissioned illustration. Plix, Subko, and Bombay Sweet Shop are cited as category leaders.",date:"2026-05-02",source:"Pocket Aces D2C Pulse",source_url:"https://www.pocketaces.in/",category:"Trend",tag:"t-trend",saved:true},
+  {id:"MK-002",title:"Brand illustrator income: Rs40k-1L/mo freelance",snippet:"Freelance brand illustration packages list at $150-$2,500 on Upwork and Behance. Picture book commissions reach Rs1-4L per project at Pratham, Tara, and Duckbill.",date:"2026-04-30",source:"Upwork & Fiverr 2026",source_url:"https://www.upwork.com/freelance-jobs/illustration/",category:"Salary",tag:"t-salary",saved:true},
+  {id:"MK-003",title:"Senior brand/visual designer comp: Rs8-18 LPA at Indian studios",snippet:"Senior brand and visual roles at Lollypop, Codesign, Animal, and Talented sit at Rs8-18 LPA, comparable to mid UI/UX bands.",date:"2026-04-28",source:"Robert Half 2026 Salary Guide",source_url:"https://www.roberthalf.com/us/en/insights/salary-guide",category:"Salary",tag:"t-salary",saved:false},
+  {id:"MK-004",title:"Glassdoor India: 5,942 active brand & visual design listings Apr 2026",snippet:"India design hiring is up 18% QoQ. Brand-illustration hybrid roles are the fastest-growing sub-category at Series A-C consumer companies.",date:"2026-04-22",source:"Glassdoor India",source_url:"https://www.glassdoor.co.in/Job/india-brand-designer-jobs-SRCH_IL.0,5_IN115_KO6,20.htm",category:"Hiring",tag:"t-hiring",saved:false},
+  {id:"MK-005",title:"61% of creative managers plan to hire contract design pros in 2026",snippet:"Robert Half's 2026 survey shows contract and freelance hiring is at a multi-year high, directly supporting a freelance-first brand illustrator strategy.",date:"2026-04-20",source:"Robert Half 2026",source_url:"https://www.roberthalf.com/us/en/insights/salary-guide/creative-marketing",category:"Hiring",tag:"t-hiring",saved:true},
+  {id:"MK-006",title:"Indie publishers: 67% of 2025 titles used illustrated covers",snippet:"Pratham, Tara, Duckbill, and Pickle Yolk all reported majority-illustrated covers in 2025. Commission rates up to Rs45-80k per spread.",date:"2026-04-12",source:"Publishers Weekly India",source_url:"https://www.publishersweekly.com/pw/by-topic/childrens/",category:"Trend",tag:"t-trend",saved:false},
+  {id:"MK-007",title:"The sans-serif pastel template is saturated",snippet:"An editorial argues the dominant Indian D2C visual template has lost distinctiveness. Brands are turning to editorial-grade illustration, precisely Amala's territory.",date:"2026-04-19",source:"It's Nice That",source_url:"https://www.itsnicethat.com/",category:"Strategy",tag:"t-strategy",saved:true},
+  {id:"MK-008",title:"62% of D2C brand managers include no-AI-illustration clauses",snippet:"A survey of 200 Indian D2C brand managers shows clients actively specifying human-led illustration in contracts, a legible commercial differentiator.",date:"2026-04-08",source:"Mint Lounge",source_url:"https://lifestyle.livemint.com/",category:"Strategy",tag:"t-strategy",saved:false},
+  {id:"MK-009",title:"Talented studio: illustrators hired before type designers",snippet:"Bangalore studio Talented shared their full discovery to identity workflow. Key detail: they hire illustrators before type designers, inverting typical agency order.",date:"2026-04-16",source:"Talented Agency",source_url:"https://talented.agency/",category:"Process",tag:"t-stack",saved:false},
+  {id:"MK-010",title:"Portfolio gap: ~80% aligned to Brand / Visual Designer",snippet:"Portfolio stress-test shows strong alignment on identity, illustration, and print. Priority gaps: outcome metrics in case studies and explicit Figma evidence.",date:"2026-05-01",source:"Internal Analysis",source_url:"https://career-skill-track.web.app",category:"Strategy",tag:"t-strategy",saved:true},
+];
+
+window.SPRINT_META={hours_logged:7.5,hours_budget:22,position_statement:"A maximalist designer and illustrator focused on building expressive brand identities. I partner with brands, indie publishers, and culture-forward studios to translate complex brand values into bold, unforgettable visual narratives."};
+window.WEEKLY_WIN={date_range:"Apr 28 \u2013 May 4",text:"Captain Baker decision committed \u2014 rebuild approved with real bakery photo shoot scheduled for May 9.",detail:"This was the single biggest portfolio risk and it is now resolved cleanly."};
+window.USER_DISPLAY={"ani@careertrack.internal":"Ani","amala@careertrack.internal":"Amala"};
+</script>
+<script type="text/babel">
+/* ── Icons ── */
+const Ic = {
+  dashboard:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...p}><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>,
+  market:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M3 17l5-5 4 3 8-8"/><path d="M14 7h6v6"/></svg>,
+  arrow:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M5 12h14M13 6l6 6-6 6"/></svg>,
+  check:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>,
+  chevron:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M6 9l6 6 6-6"/></svg>,
+  trophy:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M8 4h8v5a4 4 0 11-8 0V4z"/><path d="M16 6h3v2a3 3 0 01-3 3M8 6H5v2a3 3 0 003 3"/><path d="M10 13l-1 4h6l-1-4M9 21h6"/></svg>,
+  search:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" {...p}><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-3.5-3.5"/></svg>,
+  bookmark:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M6 4h12v16l-6-4-6 4V4z"/></svg>,
+  plus:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" {...p}><path d="M12 5v14M5 12h14"/></svg>,
+  filter:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M4 5h16M7 12h10M10 19h4"/></svg>,
+  external:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1h5"/></svg>,
+  paperclip:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M21 11.5l-8.5 8.5a5 5 0 11-7-7L14 4.5a3.5 3.5 0 015 5L9.5 19"/></svg>,
+  notes:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>,
+  edit:(p={})=><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>,
+};
+
+/* ── Login ── */
+function LoginPage() {
+  const [email,setEmail]=React.useState("");
+  const [pw,setPw]=React.useState("");
+  const [err,setErr]=React.useState("");
+  const [loading,setLoading]=React.useState(false);
+  const inp={width:"100%",height:38,padding:"0 12px",border:"1px solid var(--line)",borderRadius:8,fontSize:13.5,outline:"none",boxSizing:"border-box",background:"var(--bg)",color:"var(--ink)",fontFamily:"inherit"};
+  function doLogin(){
+    if(!email||!pw)return;
+    setLoading(true);setErr("");
+    firebase.auth().signInWithEmailAndPassword(email,pw)
+      .catch(function(){setErr("Wrong email or password.");setLoading(false);});
+  }
+  return(
+    <div style={{minHeight:"100vh",display:"grid",placeItems:"center",background:"var(--bg)",padding:24}}>
+      <div style={{width:"100%",maxWidth:380,background:"#fff",border:"1px solid var(--line)",borderRadius:16,padding:"36px 32px",boxShadow:"0 8px 28px rgba(20,24,29,.10)"}}>
+        <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:28}}>
+          <div style={{width:34,height:34,borderRadius:9,background:"linear-gradient(135deg,oklch(0.55 0.14 270),oklch(0.58 0.09 195))",display:"grid",placeItems:"center",color:"#fff",fontWeight:700,fontSize:14}}>A</div>
+          <div><div style={{fontWeight:600,fontSize:13.5}}>Amala · Career Track</div><div style={{fontSize:11.5,color:"var(--ink-3)",marginTop:1}}>Internal · Amala &amp; Ani</div></div>
+        </div>
+        <div style={{fontSize:20,fontWeight:600,marginBottom:6}}>Sign in</div>
+        <div style={{fontSize:13,color:"var(--ink-3)",marginBottom:24}}>Access is limited to Amala and Ani.</div>
+        <div style={{marginBottom:14}}>
+          <label style={{fontSize:12,fontWeight:500,color:"var(--ink-2)",display:"block",marginBottom:6}}>Email</label>
+          <input type="email" value={email} placeholder="you@example.com" style={inp} onChange={e=>setEmail(e.target.value)} onKeyDown={e=>e.key==="Enter"&&doLogin()}/>
+        </div>
+        <div style={{marginBottom:20}}>
+          <label style={{fontSize:12,fontWeight:500,color:"var(--ink-2)",display:"block",marginBottom:6}}>Password</label>
+          <input type="password" value={pw} placeholder="••••••••" style={inp} onChange={e=>setPw(e.target.value)} onKeyDown={e=>e.key==="Enter"&&doLogin()}/>
+        </div>
+        {err&&<div style={{fontSize:12.5,color:"oklch(0.5 0.13 20)",background:"oklch(0.96 0.04 20)",border:"1px solid oklch(0.88 0.05 20)",borderRadius:7,padding:"9px 12px",marginBottom:14}}>{err}</div>}
+        <button onClick={doLogin} disabled={loading||!email||!pw} style={{width:"100%",height:40,borderRadius:8,border:"none",fontFamily:"inherit",background:(loading||!email||!pw)?"#9AA0A8":"#14181D",color:"#fff",fontWeight:600,fontSize:14,cursor:(loading||!email||!pw)?"not-allowed":"pointer"}}>
+          {loading?"Signing in…":"Sign in"}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ── Shared modal shell ── */
+function Modal({title,onClose,footer,children}){
+  return(
+    <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,0.45)",zIndex:300,display:"grid",placeItems:"center",padding:24}}>
+      <div style={{background:"#fff",borderRadius:14,padding:28,width:"100%",maxWidth:480,boxShadow:"0 20px 60px rgba(0,0,0,0.2)"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:20}}>
+          <div style={{fontWeight:600,fontSize:16}}>{title}</div>
+          <button onClick={onClose} style={{background:"none",border:"none",fontSize:22,cursor:"pointer",color:"var(--ink-3)",lineHeight:1,padding:"0 4px"}}>×</button>
+        </div>
+        <div style={{display:"flex",flexDirection:"column",gap:12}}>{children}</div>
+        {footer&&<div style={{marginTop:20}}>{footer}</div>}
+      </div>
+    </div>
+  );
+}
+function Lbl({children}){return <label style={{fontSize:11.5,fontWeight:600,color:"var(--ink-3)",textTransform:"uppercase",letterSpacing:"0.06em",display:"block",marginBottom:5}}>{children}</label>;}
+const INP={width:"100%",height:34,padding:"0 10px",border:"1px solid var(--line)",borderRadius:7,fontSize:13,outline:"none",boxSizing:"border-box",fontFamily:"inherit",background:"var(--bg)",color:"var(--ink)"};
+
+/* ── Task modal ── */
+function TaskModal({task,onSave,onDelete,onClose}){
+  const [title,setTitle]=React.useState(task.title);
+  const [status,setStatus]=React.useState(task.status);
+  const [cat,setCat]=React.useState(task.category||"");
+  const [due,setDue]=React.useState(task.due_date||"");
+  const [hrs,setHrs]=React.useState(String(task.est_hours||1));
+  const [notes,setNotes]=React.useState(task.notes||"");
+  return(
+    <Modal title="Edit Task" onClose={onClose} footer={
+      <div style={{display:"flex",justifyContent:"space-between"}}>
+        <button onClick={()=>onDelete(task.id)} style={{height:34,padding:"0 14px",borderRadius:7,border:"1px solid oklch(0.88 0.05 20)",background:"oklch(0.97 0.02 20)",color:"oklch(0.5 0.13 20)",fontSize:13,fontWeight:500,cursor:"pointer",fontFamily:"inherit"}}>Delete</button>
+        <div style={{display:"flex",gap:8}}>
+          <button onClick={onClose} style={{height:34,padding:"0 14px",borderRadius:7,border:"1px solid var(--line)",background:"var(--surface)",fontSize:13,fontWeight:500,cursor:"pointer",fontFamily:"inherit"}}>Cancel</button>
+          <button onClick={()=>onSave({...task,title,status,category:cat,due_date:due,est_hours:parseFloat(hrs)||1,notes})} style={{height:34,padding:"0 16px",borderRadius:7,border:"none",background:"#14181D",color:"#fff",fontSize:13,fontWeight:600,cursor:"pointer",fontFamily:"inherit"}}>Save</button>
+        </div>
+      </div>
+    }>
+      <div><Lbl>Title</Lbl><input style={{...INP,height:38}} value={title} onChange={e=>setTitle(e.target.value)}/></div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+        <div><Lbl>Status</Lbl><select value={status} onChange={e=>setStatus(e.target.value)} style={INP}><option value="todo">To-Do</option><option value="in_progress">In Progress</option><option value="done">Done</option><option value="blocked">Blocked</option></select></div>
+        <div><Lbl>Category</Lbl><input style={INP} value={cat} onChange={e=>setCat(e.target.value)}/></div>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+        <div><Lbl>Due Date</Lbl><input type="date" style={INP} value={due} onChange={e=>setDue(e.target.value)}/></div>
+        <div><Lbl>Est. Hours</Lbl><input type="number" style={INP} value={hrs} onChange={e=>setHrs(e.target.value)}/></div>
+      </div>
+      <div><Lbl>Notes</Lbl><textarea value={notes} onChange={e=>setNotes(e.target.value)} style={{...INP,height:72,resize:"vertical",padding:"8px 10px"}}/></div>
+    </Modal>
+  );
+}
+
+/* ── Add task modal ── */
+function AddTaskModal({week,weekLabel,onSave,onClose}){
+  const [title,setTitle]=React.useState("");
+  const [cat,setCat]=React.useState("Portfolio");
+  const [due,setDue]=React.useState("");
+  const [hrs,setHrs]=React.useState("1");
+  return(
+    <Modal title={"Add Task \u00b7 "+weekLabel} onClose={onClose} footer={
+      <div style={{display:"flex",gap:8,justifyContent:"flex-end"}}>
+        <button onClick={onClose} style={{height:34,padding:"0 14px",borderRadius:7,border:"1px solid var(--line)",background:"var(--surface)",fontSize:13,fontWeight:500,cursor:"pointer",fontFamily:"inherit"}}>Cancel</button>
+        <button onClick={()=>{if(!title.trim())return;onSave({id:"T-"+Date.now(),title:title.trim(),week,week_label:weekLabel,status:"todo",category:cat,due_date:due||new Date().toISOString().slice(0,10),est_hours:parseFloat(hrs)||1,notes:""});}} style={{height:34,padding:"0 16px",borderRadius:7,border:"none",background:"#14181D",color:"#fff",fontSize:13,fontWeight:600,cursor:"pointer",fontFamily:"inherit"}}>Add Task</button>
+      </div>
+    }>
+      <div><Lbl>Title</Lbl><input style={{...INP,height:38}} value={title} placeholder="Task description…" onChange={e=>setTitle(e.target.value)}/></div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+        <div><Lbl>Category</Lbl><input style={INP} value={cat} onChange={e=>setCat(e.target.value)}/></div>
+        <div><Lbl>Est. Hours</Lbl><input type="number" style={INP} value={hrs} onChange={e=>setHrs(e.target.value)}/></div>
+      </div>
+      <div><Lbl>Due Date</Lbl><input type="date" style={INP} value={due} onChange={e=>setDue(e.target.value)}/></div>
+    </Modal>
+  );
+}
+
+/* ── Sprint modal ── */
+function SprintModal({sprint,onSave,onDelete,onClose,isNew}){
+  const [name,setName]=React.useState(sprint.name||"");
+  const [dr,setDr]=React.useState(sprint.dateRange||"");
+  const existingWeeks=sprint.weekLabels||[sprint.week1Label||"Week 1",sprint.week2Label||"Week 2",sprint.week3Label||"Week 3"];
+  const [numWeeks,setNumWeeks]=React.useState(existingWeeks.length||3);
+  const [weekLabels,setWeekLabels]=React.useState(()=>{
+    const base=[...existingWeeks];
+    while(base.length<6)base.push("Week "+(base.length+1));
+    return base;
+  });
+  const setWL=(i,v)=>setWeekLabels(prev=>{const n=[...prev];n[i]=v;return n;});
+  const visibleWeeks=weekLabels.slice(0,numWeeks);
+  return(
+    <Modal title={isNew?"New Sprint":"Edit Sprint"} onClose={onClose} footer={
+      <div style={{display:"flex",justifyContent:"space-between"}}>
+        {!isNew?<button onClick={()=>onDelete(sprint.id)} style={{height:34,padding:"0 14px",borderRadius:7,border:"1px solid oklch(0.88 0.05 20)",background:"oklch(0.97 0.02 20)",color:"oklch(0.5 0.13 20)",fontSize:13,fontWeight:500,cursor:"pointer",fontFamily:"inherit"}}>Delete sprint</button>:<div/>}
+        <div style={{display:"flex",gap:8}}>
+          <button onClick={onClose} style={{height:34,padding:"0 14px",borderRadius:7,border:"1px solid var(--line)",background:"var(--surface)",fontSize:13,fontWeight:500,cursor:"pointer",fontFamily:"inherit"}}>Cancel</button>
+          <button onClick={()=>{if(!name.trim())return;onSave({...sprint,name,dateRange:dr,numWeeks,weekLabels:visibleWeeks,week1Label:visibleWeeks[0]||"Week 1",week2Label:visibleWeeks[1]||"Week 2",week3Label:visibleWeeks[2]||"Week 3"});}} style={{height:34,padding:"0 16px",borderRadius:7,border:"none",background:"#14181D",color:"#fff",fontSize:13,fontWeight:600,cursor:"pointer",fontFamily:"inherit"}}>Save</button>
+        </div>
+      </div>
+    }>
+      <div><Lbl>Sprint Name</Lbl><input style={INP} value={name} placeholder="e.g. 4-Week Sprint v3" onChange={e=>setName(e.target.value)}/></div>
+      <div><Lbl>Date Range</Lbl><input style={INP} value={dr} placeholder="e.g. Jun 1 to Jun 28, 2026" onChange={e=>setDr(e.target.value)}/></div>
+      <div><Lbl>Number of Weeks</Lbl>
+        <div style={{display:"flex",gap:6,marginTop:4}}>
+          {[1,2,3,4,5,6].map(n=>(
+            <button key={n} onClick={()=>setNumWeeks(n)} style={{width:36,height:34,borderRadius:7,border:`1px solid ${numWeeks===n?"var(--ink)":"var(--line)"}`,background:numWeeks===n?"var(--ink)":"var(--surface)",color:numWeeks===n?"#fff":"var(--ink)",fontWeight:600,fontSize:13,cursor:"pointer",fontFamily:"inherit"}}>{n}</button>
+          ))}
+        </div>
+      </div>
+      <div>
+        <Lbl>Week Labels</Lbl>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(120px,1fr))",gap:8,marginTop:4}}>
+          {Array.from({length:numWeeks},(_,i)=>(
+            <div key={i}><div style={{fontSize:10.5,color:"var(--ink-3)",marginBottom:3}}>Week {i+1}</div><input style={INP} value={weekLabels[i]||""} onChange={e=>setWL(i,e.target.value)}/></div>
+          ))}
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+/* ── Status pill ── */
+const SL={todo:"To-Do",in_progress:"In Progress",done:"Done",blocked:"Blocked"};
+const SC={todo:"status-todo",in_progress:"status-prog",done:"status-done",blocked:"status-block"};
+function StatusPill({status,onChange}){
+  const [open,setOpen]=React.useState(false);
+  const opts=[{v:"todo",label:"To-Do",dot:"#6B7280"},{v:"in_progress",label:"In Progress",dot:"oklch(0.58 0.13 245)"},{v:"done",label:"Done",dot:"oklch(0.62 0.12 150)"},{v:"blocked",label:"Blocked",dot:"oklch(0.6 0.13 20)"}];
+  return(
+    <div className="menu-wrap" onMouseLeave={()=>setOpen(false)}>
+      <button className={`status-pill ${SC[status]}`} onClick={e=>{e.stopPropagation();setOpen(!open);}}><span className="dot"></span>{SL[status]}<Ic.chevron width="11" height="11"/></button>
+      {open&&<div className="menu" onClick={e=>e.stopPropagation()}>{opts.map(o=><button key={o.v} className="menu-item" onClick={()=>{onChange(o.v);setOpen(false);}}><span className="dot" style={{background:o.dot}}></span>{o.label}</button>)}</div>}
+    </div>
+  );
+}
+function Checkbox({status,onClick}){
+  const cls=status==="done"?"done":status==="in_progress"?"partial":"";
+  return <button className={`checkbox ${cls}`} onClick={onClick}>{status==="done"&&<Ic.check width="11" height="11"/>}</button>;
+}
+function fmtDate(iso){if(!iso)return"";return new Date(iso).toLocaleDateString("en-US",{month:"short",day:"numeric"});}
+
+/* ── Weekly tasks card ── */
+function WeeklyTasksCard({sprint,currentWeek,setCurrentWeek,onUpdate,onDelete,onAdd}){
+  const [editTask,setEditTask]=React.useState(null);
+  const [adding,setAdding]=React.useState(false);
+  const numWeeks=sprint.numWeeks||3;
+  const weekLabelArr=sprint.weekLabels||[sprint.week1Label||"Week 1",sprint.week2Label||"Week 2",sprint.week3Label||"Week 3"];
+  const wLabel=weekLabelArr[currentWeek-1]||("Week "+currentWeek);
+  const tasks=(sprint.tasks||[]).filter(t=>t.week===currentWeek);
+  const done=tasks.filter(t=>t.status==="done").length;
+  return(
+    <div className="card">
+      <div className="card-h">
+        <div><div className="ttl">Weekly Tasks</div><div className="sub">{tasks.length} tasks · {done} done · {wLabel}</div></div>
+        <div style={{display:"flex",gap:6,alignItems:"center"}}>
+          <div className="right" style={{gap:4,background:"var(--bg-tint)",padding:3,borderRadius:8,border:"1px solid var(--line-soft)"}}>
+            {Array.from({length:numWeeks},(_,i)=><button key={i+1} onClick={()=>setCurrentWeek(i+1)} className="btn btn-sm" style={{height:26,padding:"0 10px",background:currentWeek===i+1?"#fff":"transparent",border:"none",color:currentWeek===i+1?"var(--ink)":"var(--ink-3)",fontWeight:currentWeek===i+1?600:500}}>W{i+1}</button>)}
+          </div>
+          <button className="btn btn-sm btn-accent" onClick={()=>setAdding(true)}><Ic.plus width="13" height="13"/> Add</button>
+        </div>
+      </div>
+      <div className="card-body">
+        {tasks.length===0&&<div style={{padding:"20px 10px",textAlign:"center",color:"var(--ink-3)",fontSize:13}}>No tasks for {wLabel}. <button onClick={()=>setAdding(true)} style={{background:"none",border:"none",color:"var(--indigo)",cursor:"pointer",fontWeight:600,fontSize:13,padding:0}}>Add one</button></div>}
+        {tasks.map(t=>(
+          <div className="task-row" key={t.id} style={{gridTemplateColumns:"22px 1fr auto auto auto"}}>
+            <Checkbox status={t.status} onClick={()=>onUpdate({...t,status:t.status==="done"?"todo":"done"})}/>
+            <div style={{minWidth:0}}>
+              <div className={`task-title ${t.status==="done"?"done":""}`}>{t.title}</div>
+              <div className="task-meta"><span>{t.category}</span>{t.due_date&&<><span className="sep"></span><span>Due {fmtDate(t.due_date)}</span></>}<span className="sep"></span><span>{t.est_hours}h</span></div>
+            </div>
+            <StatusPill status={t.status} onChange={v=>onUpdate({...t,status:v})}/>
+            <button className="btn btn-sm btn-ghost" style={{padding:"0 6px"}} onClick={()=>setEditTask(t)} title="Edit"><Ic.edit width="13" height="13"/></button>
+          </div>
+        ))}
+      </div>
+      {editTask&&<TaskModal task={editTask} onSave={t=>{onUpdate(t);setEditTask(null);}} onDelete={id=>{onDelete(id);setEditTask(null);}} onClose={()=>setEditTask(null)}/>}
+      {adding&&<AddTaskModal week={currentWeek} weekLabel={wLabel} onSave={t=>{onAdd(t);setAdding(false);}} onClose={()=>setAdding(false)}/>}
+    </div>
+  );
+}
+
+/* ── Monthly targets (editable) ── */
+function TargetEditModal({target,onSave,onClose}){
+  const [title,setTitle]=React.useState(target.title);
+  const [blurb,setBlurb]=React.useState(target.blurb||"");
+  const [achieved,setAchieved]=React.useState(String(target.achieved));
+  const [tgt,setTgt]=React.useState(String(target.target));
+  const [unit,setUnit]=React.useState(target.unit||"");
+  return(
+    <Modal title="Edit Target" onClose={onClose} footer={
+      <div style={{display:"flex",gap:8,justifyContent:"flex-end"}}>
+        <button onClick={onClose} style={{height:34,padding:"0 14px",borderRadius:7,border:"1px solid var(--line)",background:"var(--surface)",fontSize:13,fontWeight:500,cursor:"pointer",fontFamily:"inherit"}}>Cancel</button>
+        <button onClick={()=>onSave({...target,title,blurb,achieved:parseFloat(achieved)||0,target:parseFloat(tgt)||1,unit})} style={{height:34,padding:"0 16px",borderRadius:7,border:"none",background:"#14181D",color:"#fff",fontSize:13,fontWeight:600,cursor:"pointer",fontFamily:"inherit"}}>Save</button>
+      </div>
+    }>
+      <div><Lbl>Title</Lbl><input style={{...INP,height:38}} value={title} onChange={e=>setTitle(e.target.value)}/></div>
+      <div><Lbl>Description</Lbl><input style={INP} value={blurb} onChange={e=>setBlurb(e.target.value)}/></div>
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:10}}>
+        <div><Lbl>Achieved</Lbl><input type="number" style={INP} value={achieved} onChange={e=>setAchieved(e.target.value)}/></div>
+        <div><Lbl>Target</Lbl><input type="number" style={INP} value={tgt} onChange={e=>setTgt(e.target.value)}/></div>
+        <div><Lbl>Unit</Lbl><input style={INP} value={unit} onChange={e=>setUnit(e.target.value)}/></div>
+      </div>
+    </Modal>
+  );
+}
+
+function MonthlyTargets({targets,setTargets}){
+  const [editTarget,setEditTarget]=React.useState(null);
+  const now=new Date();
+  const monthLabel=now.toLocaleString("en-US",{month:"long",year:"numeric"});
+  const daysLeft=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate();
+  return(
+    <div className="card">
+      <div className="card-h">
+        <div><div className="ttl">Monthly Targets</div><div className="sub">{monthLabel} · {daysLeft} days remaining</div></div>
+      </div>
+      <div className="card-body flush">
+        {targets.map(m=>{
+          const pct=Math.min(100,Math.round(m.achieved/m.target*100));
+          const overdue=pct<100&&daysLeft<=5;
+          const barColor=overdue?"oklch(0.7 0.15 55)":undefined;
+          return(
+            <div className="target-row" key={m.id} onClick={()=>setEditTarget(m)} style={{cursor:"pointer",transition:"background 0.15s"}} onMouseEnter={e=>e.currentTarget.style.background="var(--bg-tint)"} onMouseLeave={e=>e.currentTarget.style.background=""}>
+              <div className="target-head">
+                <div>
+                  <div className="name" style={{display:"flex",alignItems:"center",gap:6}}>
+                    {m.title}
+                    {overdue&&<span style={{fontSize:10,background:"oklch(0.95 0.1 55)",color:"oklch(0.55 0.15 55)",padding:"1px 6px",borderRadius:999,fontWeight:600}}>Carry over</span>}
+                  </div>
+                  <div style={{fontSize:11.5,color:"var(--ink-3)",marginTop:2}}>{m.blurb}</div>
+                </div>
+                <div style={{display:"flex",alignItems:"center",gap:10}}>
+                  <div className="num"><b style={{color:overdue?"oklch(0.6 0.15 55)":undefined}}>{m.achieved}</b><span> / {m.target} {m.unit}</span></div>
+                  <Ic.edit width="12" height="12" style={{color:"var(--ink-3)",flexShrink:0,opacity:0.5}}/>
+                </div>
+              </div>
+              <div className={`pbar ${!overdue&&m.accent!=="ink"?m.accent:""}`}>
+                <i style={{width:pct+"%",background:barColor||undefined}}></i>
+              </div>
+              <div className="target-foot"><span style={{color:overdue?"oklch(0.6 0.15 55)":undefined}}>{pct}% complete</span></div>
+            </div>
+          );
+        })}
+      </div>
+      {editTarget&&<TargetEditModal target={editTarget} onSave={t=>{setTargets(prev=>prev.map(m=>m.id===t.id?t:m));setEditTarget(null);}} onClose={()=>setEditTarget(null)}/>}
+    </div>
+  );
+}
+
+/* ── Quick capture ── */
+function QuickCapture({notes,addNote}){
+  const [body,setBody]=React.useState("");const [tag,setTag]=React.useState("idea");
+  const save=()=>{const t=body.trim();if(!t)return;addNote({id:"N-"+Math.random().toString(36).slice(2,7).toUpperCase(),body:t,tag,created_at:new Date().toISOString().slice(0,16),source_url:""});setBody("");};
+  return(
+    <div className="card" style={{background:"#FFFBEB",border:"1px solid #F5E68A",boxShadow:"2px 3px 8px rgba(200,180,0,0.10)"}}>
+      <div className="card-h" style={{borderBottom:"1px solid #F5E68A"}}><div><div className="ttl">Quick Capture</div><div className="sub">Drop a link, lead, or thought · synced</div></div><div className="right"><span className="mono" style={{fontSize:11,color:"var(--ink-3)"}}>{notes.length} notes</span></div></div>
+      <div className="qc-wrap">
+        <textarea className="qc-textarea" style={{background:"#FFFBEB"}} placeholder="Paste a link, type a lead… (Ctrl+Enter to save)" value={body} onChange={e=>setBody(e.target.value)} onKeyDown={e=>{if((e.metaKey||e.ctrlKey)&&e.key==="Enter")save();}}/>
+        <div className="qc-toolbar">
+          {["lead","link","idea","other"].map(v=><button key={v} className={`qc-tag ${tag===v?"active":""}`} onClick={()=>setTag(v)}>{v.charAt(0).toUpperCase()+v.slice(1)}</button>)}
+          <div style={{flex:1}}></div>
+          <button className="btn btn-sm btn-accent" onClick={save} disabled={!body.trim()} style={{opacity:body.trim()?1:0.5}}>Save Note</button>
+        </div>
+      </div>
+      {notes.slice(0,3).map(n=>(
+        <div className="note-row" key={n.id}>
+          <span className={`note-tag-chip ${n.tag}`}>{n.tag}</span>
+          <div style={{minWidth:0}}><div className="note-body">{n.body}</div><div className="note-meta mono">{new Date(n.created_at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}</div></div>
+          {n.source_url&&<a href={n.source_url} target="_blank" rel="noreferrer" className="btn btn-sm btn-ghost"><Ic.external width="13" height="13"/></a>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ── Notes Page ── */
+function NotesPage({notes,setNotes}){
+  const [search,setSearch]=React.useState("");
+  const [tagFilter,setTagFilter]=React.useState("All");
+  const [editNote,setEditNote]=React.useState(null);
+  const [adding,setAdding]=React.useState(false);
+
+  const tags=["All","lead","link","idea","other"];
+  const filtered=notes.filter(n=>{
+    if(tagFilter!=="All"&&n.tag!==tagFilter)return false;
+    if(search&&!n.body.toLowerCase().includes(search.toLowerCase()))return false;
+    return true;
+  });
+
+  function saveNote(note){setNotes(prev=>prev.map(n=>n.id===note.id?note:n));}
+  function deleteNote(id){setNotes(prev=>prev.filter(n=>n.id!==id));}
+
+  const NoteModal=({note,onClose})=>{
+    const [body,setBody]=React.useState(note.body);
+    const [tag,setTag]=React.useState(note.tag);
+    const [url,setUrl]=React.useState(note.source_url||"");
+    const isNew=!note.id;
+    return(
+      <Modal title={isNew?"New Note":"Edit Note"} onClose={onClose} footer={
+        <div style={{display:"flex",justifyContent:"space-between"}}>
+          {!isNew?<button onClick={()=>{deleteNote(note.id);onClose();}} style={{height:34,padding:"0 14px",borderRadius:7,border:"1px solid oklch(0.88 0.05 20)",background:"oklch(0.97 0.02 20)",color:"oklch(0.5 0.13 20)",fontSize:13,fontWeight:500,cursor:"pointer",fontFamily:"inherit"}}>Delete</button>:<div/>}
+          <div style={{display:"flex",gap:8}}>
+            <button onClick={onClose} style={{height:34,padding:"0 14px",borderRadius:7,border:"1px solid var(--line)",background:"var(--surface)",fontSize:13,fontWeight:500,cursor:"pointer",fontFamily:"inherit"}}>Cancel</button>
+            <button onClick={()=>{
+              if(!body.trim())return;
+              if(isNew){setNotes(prev=>[{id:"N-"+Date.now(),body:body.trim(),tag,created_at:new Date().toISOString().slice(0,16),source_url:url},...prev]);}
+              else{saveNote({...note,body:body.trim(),tag,source_url:url});}
+              onClose();
+            }} style={{height:34,padding:"0 16px",borderRadius:7,border:"none",background:"#14181D",color:"#fff",fontSize:13,fontWeight:600,cursor:"pointer",fontFamily:"inherit"}}>Save</button>
+          </div>
+        </div>
+      }>
+        <div><Lbl>Note</Lbl><textarea value={body} onChange={e=>setBody(e.target.value)} placeholder="Your note…" style={{...INP,height:100,resize:"vertical",padding:"8px 10px"}}/></div>
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
+          <div><Lbl>Tag</Lbl>
+            <select value={tag} onChange={e=>setTag(e.target.value)} style={INP}>
+              <option value="lead">Lead</option><option value="link">Link</option><option value="idea">Idea</option><option value="other">Other</option>
+            </select>
+          </div>
+          <div><Lbl>Source URL (optional)</Lbl><input style={INP} value={url} placeholder="https://…" onChange={e=>setUrl(e.target.value)}/></div>
+        </div>
+      </Modal>
+    );
+  };
+
+  return(
+    <div>
+      <div className="page-h">
+        <div><div className="eyebrow">{notes.length} total notes</div><h1>Notes</h1><div className="sub">Leads, links, and ideas captured across the sprint.</div></div>
+        <button className="btn btn-accent" onClick={()=>setAdding(true)}><Ic.plus width="14" height="14"/> New Note</button>
+      </div>
+
+      {/* Search + filter */}
+      <div className="filter-bar">
+        <div className="filter-search" style={{flex:"1 1 220px"}}>
+          <Ic.search width="15" height="15"/>
+          <input placeholder="Search notes by keyword…" value={search} onChange={e=>setSearch(e.target.value)}/>
+        </div>
+        {tags.map(t=>(
+          <button key={t} className={`chip ${tagFilter===t?"active":""}`} onClick={()=>setTagFilter(t)}>
+            {t==="All"?"All tags":t.charAt(0).toUpperCase()+t.slice(1)}
+            {t!=="All"&&<span className="count">{notes.filter(n=>n.tag===t).length}</span>}
+          </button>
+        ))}
+      </div>
+
+      {/* Notes list */}
+      <div style={{display:"flex",flexDirection:"column",gap:10}}>
+        {filtered.length===0&&(
+          <div style={{padding:60,textAlign:"center",color:"var(--ink-3)",fontSize:14,background:"var(--surface)",border:"1px solid var(--line)",borderRadius:12}}>
+            No notes match. {search?<button onClick={()=>setSearch("")} style={{background:"none",border:"none",color:"var(--indigo)",cursor:"pointer",fontWeight:600,fontSize:14,padding:0}}>Clear search</button>:"Add your first note above."}
+          </div>
+        )}
+        {filtered.map(n=>(
+          <div key={n.id} style={{background:"var(--surface)",border:"1px solid var(--line)",borderRadius:12,padding:"16px 18px",boxShadow:"var(--shadow-1)",display:"flex",gap:14,alignItems:"flex-start",cursor:"pointer",transition:"border-color 0.15s,box-shadow 0.15s"}}
+            onClick={()=>setEditNote(n)}
+            onMouseEnter={e=>{e.currentTarget.style.borderColor="#D5D2C9";e.currentTarget.style.boxShadow="var(--shadow-2)";}}
+            onMouseLeave={e=>{e.currentTarget.style.borderColor="var(--line)";e.currentTarget.style.boxShadow="var(--shadow-1)";}}>
+            <span className={`note-tag-chip ${n.tag}`} style={{marginTop:2,flexShrink:0}}>{n.tag}</span>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontSize:14,color:"var(--ink)",lineHeight:1.55,wordBreak:"break-word"}}>{n.body}</div>
+              <div style={{fontSize:11.5,color:"var(--ink-3)",marginTop:6,display:"flex",alignItems:"center",gap:10}}>
+                <span>{new Date(n.created_at).toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}</span>
+                {n.source_url&&<a href={n.source_url} target="_blank" rel="noreferrer" onClick={e=>e.stopPropagation()} style={{color:"var(--indigo)",fontSize:11.5,fontWeight:500,textDecoration:"none"}}>Source ↗</a>}
+              </div>
+            </div>
+            <button className="btn btn-sm btn-ghost" style={{padding:"0 6px",flexShrink:0}} onClick={e=>{e.stopPropagation();setEditNote(n);}} title="Edit"><Ic.edit width="13" height="13"/></button>
+          </div>
+        ))}
+      </div>
+
+      {editNote&&<NoteModal note={editNote} onClose={()=>setEditNote(null)}/>}
+      {adding&&<NoteModal note={{id:"",body:"",tag:"idea",created_at:"",source_url:""}} onClose={()=>setAdding(false)}/>}
+    </div>
+  );
+}
+function SprintManager({sprints,setSprints,currentSprintId,setCurrentSprintId}){
+  const [editSp,setEditSp]=React.useState(null);const [adding,setAdding]=React.useState(false);
+  return(
+    <div className="card">
+      <div className="card-h"><div><div className="ttl">Sprint Manager</div><div className="sub">{sprints.length} sprint{sprints.length!==1?"s":""} · click to switch</div></div><button className="btn btn-sm btn-accent" onClick={()=>setAdding(true)}><Ic.plus width="13" height="13"/> New</button></div>
+      <div style={{padding:"8px"}}>
+        {sprints.map(sp=>{const t=sp.tasks||[];const d=t.filter(x=>x.status==="done").length;const pct=t.length?Math.round(d/t.length*100):0;return(
+          <div key={sp.id} onClick={()=>setCurrentSprintId(sp.id)} style={{display:"flex",alignItems:"center",gap:10,padding:"10px",borderRadius:8,cursor:"pointer",background:currentSprintId===sp.id?"var(--bg-tint)":"transparent",border:currentSprintId===sp.id?"1px solid var(--line-soft)":"1px solid transparent",marginBottom:4}}>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontSize:13.5,fontWeight:currentSprintId===sp.id?600:500}}>{sp.name}</div>
+              <div style={{fontSize:12,color:"var(--ink-3)",marginTop:2}}>{sp.dateRange} · {t.length} tasks · {pct}% done</div>
+            </div>
+            {currentSprintId===sp.id&&<span style={{fontSize:10.5,background:"var(--ink)",color:"#fff",padding:"2px 8px",borderRadius:999,fontWeight:600}}>Active</span>}
+            <button className="btn btn-sm btn-ghost" style={{padding:"0 6px"}} onClick={e=>{e.stopPropagation();setEditSp(sp);}} title="Edit"><Ic.edit width="13" height="13"/></button>
+          </div>
+        );})}
+      </div>
+      {editSp&&<SprintModal sprint={editSp} isNew={false} onSave={sp=>{setSprints(p=>p.map(s=>s.id===sp.id?{...s,...sp}:s));setEditSp(null);}} onDelete={id=>{setSprints(p=>p.filter(s=>s.id!==id));const rem=sprints.filter(s=>s.id!==id);if(currentSprintId===id&&rem.length)setCurrentSprintId(rem[0].id);setEditSp(null);}} onClose={()=>setEditSp(null)}/>}
+      {adding&&<SprintModal sprint={{id:"s"+Date.now(),name:"",dateRange:"",week1Label:"Week 1",week2Label:"Week 2",week3Label:"Week 3",tasks:[]}} isNew={true} onSave={sp=>{setSprints(p=>[...p,sp]);setCurrentSprintId(sp.id);setAdding(false);}} onDelete={()=>{}} onClose={()=>setAdding(false)}/>}
+    </div>
+  );
+}
+
+/* ── Market page ── */
+function MarketPage({market,setMarket}){
+  const [filter,setFilter]=React.useState("All");const [search,setSearch]=React.useState("");
+  const cats=React.useMemo(()=>{const c={};market.forEach(m=>{c[m.category]=(c[m.category]||0)+1;});return [{label:"All",n:market.length},...Object.entries(c).map(([l,n])=>({label:l,n}))];},[market]);
+  const filtered=market.filter(m=>{if(filter!=="All"&&m.category!==filter)return false;if(search&&!(m.title+m.snippet+m.source).toLowerCase().includes(search.toLowerCase()))return false;return true;});
+  const glyphs={"t-trend":<svg viewBox="0 0 240 96" preserveAspectRatio="none"><path d="M0 70 Q 30 60 50 55 T 100 35 T 150 25 T 240 10" stroke="oklch(0.45 0.14 270)" strokeWidth="2" fill="none" strokeLinecap="round"/>{[40,80,120,160,200].map((x,i)=><circle key={i} cx={x} cy={70-i*10} r="3" fill="oklch(0.45 0.14 270)"/>)}</svg>,"t-salary":<svg viewBox="0 0 240 96" preserveAspectRatio="none">{[20,50,80,110,140,170,200].map((x,i)=><rect key={i} x={x} y={80-(i*7+15)} width="14" height={i*7+15} fill="oklch(0.62 0.12 150)" opacity={0.3+i*0.1}/>)}</svg>,"t-hiring":<svg viewBox="0 0 240 96" preserveAspectRatio="none"><circle cx="180" cy="48" r="36" stroke="oklch(0.7 0.13 70)" strokeWidth="2" fill="none" opacity="0.4"/><circle cx="180" cy="48" r="22" stroke="oklch(0.7 0.13 70)" strokeWidth="2" fill="none" opacity="0.6"/><circle cx="180" cy="48" r="9" fill="oklch(0.7 0.13 70)"/><path d="M30 70 L160 50" stroke="oklch(0.7 0.13 70)" strokeWidth="2" strokeLinecap="round"/></svg>,"t-stack":<svg viewBox="0 0 240 96" preserveAspectRatio="none">{[0,1,2,3].map(i=><rect key={i} x={50+i*12} y={20+i*4} width="120" height="56" rx="6" stroke="oklch(0.58 0.09 195)" strokeWidth="1.5" fill="none" opacity={0.3+i*0.15}/>)}</svg>,"t-strategy":<svg viewBox="0 0 240 96" preserveAspectRatio="none"><path d="M20 70 Q 80 20 120 50 T 220 30" stroke="oklch(0.6 0.13 20)" strokeWidth="2" fill="none" strokeLinecap="round"/><circle cx="20" cy="70" r="4" fill="oklch(0.6 0.13 20)"/><circle cx="220" cy="30" r="4" fill="oklch(0.6 0.13 20)"/></svg>};
+  return(
+    <div>
+      <div className="page-h"><div><div className="eyebrow">Signal feed</div><h1>Market Analysis</h1><div className="sub">Trends and comp data shaping Indian D2C and indie publishing.</div></div><div style={{display:"flex",gap:8}}><button className="btn"><Ic.bookmark width="14" height="14"/> Saved · {market.filter(m=>m.saved).length}</button></div></div>
+      <div className="filter-bar">
+        <div className="filter-search"><Ic.search width="15" height="15"/><input placeholder="Search signals…" value={search} onChange={e=>setSearch(e.target.value)}/></div>
+        {cats.map(c=><button key={c.label} className={`chip ${filter===c.label?"active":""}`} onClick={()=>setFilter(c.label)}>{c.label} <span className="count">{c.n}</span></button>)}
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(320px,1fr))",gap:14}}>
+        {filtered.map(m=>(
+          <div key={m.id} className="market-card">
+            <div className={`market-thumb ${m.tag}`}><span className="pill">{m.category}</span>{glyphs[m.tag]||glyphs["t-trend"]}</div>
+            <div className="market-body">
+              <div className="market-meta"><span className="src">{m.source}</span><span style={{color:"#D5D2C9"}}>·</span><span className="mono">{new Date(m.date).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}</span></div>
+              <div className="ttl">{m.title}</div><div className="snip">{m.snippet}</div>
+              <div className="foot"><a className="source-link" href={m.source_url} target="_blank" rel="noreferrer">Read source ↗</a><button className={`save-btn ${m.saved?"saved":""}`} onClick={()=>setMarket(p=>p.map(x=>x.id===m.id?{...x,saved:!x.saved}:x))}><Ic.bookmark width="14" height="14"/></button></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ── Dashboard ── */
+function Dashboard({sprints,setSprints,currentSprintId,setCurrentSprintId,notes,addNote,market,setMarket,targets,setTargets}){
+  const [week,setWeek]=React.useState(1);
+  const sp=sprints.find(s=>s.id===currentSprintId)||sprints[0]||{tasks:[]};
+  const all=sp.tasks||[];const done=all.filter(t=>t.status==="done").length;const active=all.filter(t=>t.status==="in_progress").length;const pct=all.length?Math.round(done/all.length*100):0;
+  function upd(task){setSprints(p=>p.map(s=>s.id!==currentSprintId?s:{...s,tasks:s.tasks.map(t=>t.id===task.id?task:t)}));}
+  function del(id){setSprints(p=>p.map(s=>s.id!==currentSprintId?s:{...s,tasks:s.tasks.filter(t=>t.id!==id)}));}
+  function add(task){setSprints(p=>p.map(s=>s.id!==currentSprintId?s:{...s,tasks:[...s.tasks,task]}));}
+  const streak=sprints.reduce((acc,sp)=>{const t=sp.tasks||[];return acc+(t.filter(x=>x.status==="done").length>0?1:0);},0);
+  return(
+    <div>
+      <div className="page-h"><div><div className="eyebrow">{new Date().toLocaleString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})} · {sp.name}</div><h1>Amala's Career Track</h1><div className="sub" style={{maxWidth:640}}>{SPRINT_META.position_statement}</div></div></div>
+
+      {/* Wins streak — replaces the old banner */}
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))",gap:10,marginBottom:20}}>
+        {[
+          {emoji:"🏆",label:"Sprints with wins",val:streak,sub:"Consecutive sprints with at least one task done"},
+          {emoji:"📬",label:"Applications out",val:targets.find(t=>t.id==="M-001")?.achieved||0,sub:"Tailored applications submitted this month"},
+          {emoji:"🎨",label:"Portfolio projects live",val:targets.find(t=>t.id==="M-003")?.achieved||0,sub:"Hero projects shipped and visible"},
+        ].map((w,i)=>(
+          <div key={i} style={{background:"var(--surface)",border:"1px solid var(--line)",borderRadius:12,padding:"14px 18px",boxShadow:"var(--shadow-1)",display:"flex",gap:12,alignItems:"center"}}>
+            <div style={{fontSize:28,lineHeight:1}}>{w.emoji}</div>
+            <div>
+              <div style={{fontSize:22,fontWeight:700,color:"var(--ink)",letterSpacing:"-0.02em"}}>{w.val}</div>
+              <div style={{fontSize:12,fontWeight:600,color:"var(--ink-2)",marginTop:1}}>{w.label}</div>
+              <div style={{fontSize:11,color:"var(--ink-3)",marginTop:2}}>{w.sub}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="stats">
+        <div className="stat"><div className="lbl">Sprint Progress</div><div className="val">{pct}<span style={{fontSize:14,color:"var(--ink-3)",fontWeight:500}}>%</span></div><div className="delta">{done} of {all.length} tasks done</div></div>
+        <div className="stat"><div className="lbl">Active Tasks</div><div className="val">{active}</div><div className="delta">In progress now</div></div>
+        <div className="stat"><div className="lbl">Tasks Remaining</div><div className="val">{all.length-done}</div><div className="delta">{done} completed</div></div>
+        <div className="stat"><div className="lbl">Completion Rate</div><div className="val">{all.length?Math.round(done/all.length*100):0}<span style={{fontSize:14,color:"var(--ink-3)",fontWeight:500}}>%</span></div><div className="delta">{all.length-done} left to close out sprint</div></div>
+      </div>
+      <div className="grid">
+        <WeeklyTasksCard sprint={sp} currentWeek={week} setCurrentWeek={setWeek} onUpdate={upd} onDelete={del} onAdd={add}/>
+        <MonthlyTargets targets={targets} setTargets={setTargets}/>
+      </div>
+      <div style={{height:16}}></div>
+      <div className="grid">
+        <QuickCapture notes={notes} addNote={addNote}/>
+        <SprintManager sprints={sprints} setSprints={setSprints} currentSprintId={currentSprintId} setCurrentSprintId={setCurrentSprintId}/>
+      </div>
+    </div>
+  );
+}
+
+/* ── Sidebar Cat ── */
+function SidebarCat({sprintPct, targets}){
+  const completedTargets = (targets||[]).filter(m=>m.achieved>=m.target).length;
+  const totalTargets = (targets||[]).length;
+  const anyTargetComplete = completedTargets > 0;
+
+  // Mood: driven by sprint progress primarily, bonus from targets
+  const mood = sprintPct===0 ? "sleeping"
+             : sprintPct<40  ? "idle"
+             : sprintPct<75  ? "happy"
+             : sprintPct<100 ? "excited"
+             : "celebrating";
+
+  const moodLabel = {sleeping:"zzz…",idle:"watching",happy:"purring",excited:"focused!",celebrating:"we did it!"}[mood];
+
+  // Tail animation style per mood
+  const tailAnim = {
+    sleeping:   "none",
+    idle:       "cat-tail 2.4s ease-in-out infinite",
+    happy:      "cat-tail 1.6s ease-in-out infinite",
+    excited:    "cat-tail-fast 0.7s ease-in-out infinite",
+    celebrating:"cat-tail-fast 0.4s ease-in-out infinite",
+  }[mood];
+
+  // Body animation
+  const bodyAnim = {
+    sleeping:   "cat-breathe 3s ease-in-out infinite",
+    idle:       "none",
+    happy:      "none",
+    excited:    "cat-bounce 1s ease-in-out infinite",
+    celebrating:"cat-dance 0.6s ease-in-out infinite",
+  }[mood];
+
+  const C = "#E8813A"; // orange
+  const CD = "#C96A20"; // dark orange
+  const CE = "#1A1A1A"; // eyes
+
+  return(
+    <div className="cat-wrap">
+      <div style={{position:"relative",width:64,height:64}}>
+
+        {/* Zzz for sleeping */}
+        {mood==="sleeping"&&[0,1,2].map(i=>(
+          <span key={i} style={{
+            position:"absolute", left:46+(i*4), top:2-(i*6),
+            fontSize:8+(i*2), fontWeight:700, color:"rgba(255,255,255,0.5)",
+            animation:`cat-zzz ${1.8+i*0.4}s ease-in-out ${i*0.5}s infinite`,
+            display:"block",
+          }}>z</span>
+        ))}
+
+        {/* Stars for celebrating */}
+        {mood==="celebrating"&&["✦","✧","✦"].map((s,i)=>(
+          <span key={i} style={{
+            position:"absolute",
+            left:[4,48,26][i], top:[4,0,52][i],
+            fontSize:[9,7,8][i], color:["#FFD700","#FFF","#FFD700"][i],
+            animation:`star-pop 1.2s ease-in-out ${i*0.3}s infinite`,
+            display:"block",
+          }}>{s}</span>
+        ))}
+
+        {/* Fish treat if any monthly target complete */}
+        {anyTargetComplete&&mood!=="sleeping"&&(
+          <span style={{
+            position:"absolute", right:-4, top:0,
+            fontSize:12, display:"block",
+            animation:"cat-bounce 2s ease-in-out infinite",
+            title:`${completedTargets}/${totalTargets} targets hit`,
+          }}>🐟</span>
+        )}
+
+        {/* ── The cat SVG ── */}
+        <svg
+          viewBox="0 0 64 64"
+          width="64" height="64"
+          style={{
+            animation: bodyAnim,
+            transformOrigin:"center bottom",
+            overflow:"visible",
+            display:"block",
+          }}
+        >
+          {/* Tail */}
+          <g style={{transformOrigin:"18px 52px", animation:tailAnim}}>
+            {mood==="sleeping"
+              ? <path d="M18 52 Q4 54 6 62 Q10 64 14 60" stroke={C} strokeWidth="4" fill="none" strokeLinecap="round"/>
+              : <path d="M18 52 Q6 48 8 38 Q10 30 18 34" stroke={C} strokeWidth="4" fill="none" strokeLinecap="round"/>
+            }
+          </g>
+
+          {/* Body */}
+          {mood==="sleeping"
+            ? <ellipse cx="34" cy="48" rx="18" ry="13" fill={C}/>
+            : <ellipse cx="32" cy="44" rx="16" ry="14" fill={C}/>
+          }
+
+          {/* Head */}
+          {mood==="sleeping"
+            ? <ellipse cx="38" cy="34" rx="13" ry="12" fill={C}/>
+            : <ellipse cx="32" cy="26" rx="14" ry="13" fill={C}/>
+          }
+
+          {/* Ears */}
+          {mood==="sleeping" ? <>
+            <polygon points="28,24 24,14 34,20" fill={C}/>
+            <polygon points="46,22 50,12 40,20" fill={C}/>
+            <polygon points="29,22 26,16 33,20" fill={CD} opacity="0.5"/>
+            <polygon points="45,21 48,15 41,20" fill={CD} opacity="0.5"/>
+          </> : <>
+            <polygon points="22,18 18,6 28,16" fill={C}/>
+            <polygon points="42,18 46,6 36,16" fill={C}/>
+            <polygon points="23,17 20,9 27,16" fill={CD} opacity="0.5"/>
+            <polygon points="41,17 44,9 37,16" fill={CD} opacity="0.5"/>
+          </>}
+
+          {/* Eyes */}
+          {mood==="sleeping" ? <>
+            {/* Closed / sleeping eyes */}
+            <path d="M32 34 Q34 32 36 34" stroke={CE} strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+            <path d="M40 33 Q42 31 44 33" stroke={CE} strokeWidth="1.5" fill="none" strokeLinecap="round"/>
+          </> : mood==="excited"||mood==="celebrating" ? <>
+            {/* Big sparkle eyes */}
+            <circle cx="27" cy="24" r="4.5" fill={CE}/>
+            <circle cx="37" cy="24" r="4.5" fill={CE}/>
+            <circle cx="28.5" cy="22.5" r="1.5" fill="#fff"/>
+            <circle cx="38.5" cy="22.5" r="1.5" fill="#fff"/>
+          </> : <>
+            {/* Normal eyes */}
+            <ellipse cx="27" cy="25" rx="3.5" ry="4" fill={CE}/>
+            <ellipse cx="37" cy="25" rx="3.5" ry="4" fill={CE}/>
+            <circle cx="28" cy="24" r="1.2" fill="#fff"/>
+            <circle cx="38" cy="24" r="1.2" fill="#fff"/>
+          </>}
+
+          {/* Nose */}
+          {mood!=="sleeping"&&<ellipse cx="32" cy="30" rx="2" ry="1.2" fill={CD}/>}
+
+          {/* Mouth */}
+          {mood==="happy"||mood==="excited"||mood==="celebrating"
+            ? <> {/* Happy mouth */}
+                <path d="M29 32 Q32 36 35 32" stroke={CD} strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+              </>
+            : mood!=="sleeping"&&<>
+                <path d="M30 32 Q32 33 34 32" stroke={CD} strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+              </>
+          }
+
+          {/* Whiskers */}
+          {mood!=="sleeping"&&<>
+            <line x1="14" y1="28" x2="24" y2="30" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeLinecap="round"/>
+            <line x1="14" y1="32" x2="24" y2="31" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeLinecap="round"/>
+            <line x1="40" y1="30" x2="50" y2="28" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeLinecap="round"/>
+            <line x1="40" y1="31" x2="50" y2="32" stroke="rgba(255,255,255,0.5)" strokeWidth="1" strokeLinecap="round"/>
+          </>}
+
+          {/* Stripe markings */}
+          {mood!=="sleeping"&&<>
+            <path d="M29 18 Q32 15 35 18" stroke={CD} strokeWidth="1" fill="none" opacity="0.6" strokeLinecap="round"/>
+          </>}
+
+          {/* Paws when sitting */}
+          {mood!=="sleeping"&&<>
+            <ellipse cx="24" cy="57" rx="6" ry="4" fill={C}/>
+            <ellipse cx="40" cy="57" rx="6" ry="4" fill={C}/>
+          </>}
+
+          {/* Sleeping paw */}
+          {mood==="sleeping"&&<ellipse cx="26" cy="58" rx="8" ry="4" fill={C}/>}
+
+          {/* Belly patch */}
+          {mood!=="sleeping"&&<ellipse cx="32" cy="46" rx="9" ry="8" fill="rgba(255,200,140,0.35)"/>}
+        </svg>
+      </div>
+      <div className="cat-mood">{moodLabel}</div>
+    </div>
+  );
+}
+
+/* ── App shell ── */
+function Sidebar({page,goto,sprints,csid,noteCount,targets}){
+  const sp=sprints.find(s=>s.id===csid)||sprints[0]||{tasks:[]};
+  const t=sp.tasks||[];const d=t.filter(x=>x.status==="done").length;const pct=t.length?Math.round(d/t.length*100):0;
+  return(
+    <aside className="sidebar">
+      <div className="brand"><div className="brand-mark">A</div><div className="brand-meta"><div className="b1">Amala · Career Track</div><div className="b2">Internal · Amala &amp; Ani</div></div></div>
+      <div className="side-section-label">Workspace</div>
+      <nav style={{display:"flex",flexDirection:"column",gap:2}}>
+        {[{k:"dashboard",label:"Dashboard",icon:Ic.dashboard},{k:"notes",label:"Notes",icon:Ic.notes,count:noteCount},{k:"market",label:"Market Analysis",icon:Ic.market}].map(it=>(
+          <button key={it.k} className={`nav-item ${page===it.k?"active":""}`} onClick={()=>goto(it.k)}>
+            <span className="ic"><it.icon width="18" height="18"/></span>{it.label}
+            {it.count!=null&&<span className="count">{it.count}</span>}
+          </button>
+        ))}
+      </nav>
+
+      <SidebarCat sprintPct={pct} targets={targets}/>
+
+      <div className="side-section-label">Sprint</div>
+      <div className="side-foot" style={{marginTop:0,padding:0}}>
+        <div className="sprint-card">
+          <div className="lbl">{sp.name}</div><div className="ttl">{sp.week1Label||""}</div><div className="meta">{sp.dateRange||""}</div>
+          <div className="sprint-bar"><i style={{width:pct+"%"}}></i></div>
+          <div style={{display:"flex",justifyContent:"space-between",marginTop:8,fontSize:11,color:"#8B95A1"}}><span className="mono num">{d}/{t.length} tasks</span><span>{pct}%</span></div>
+        </div>
+      </div>
+    </aside>
+  );
+}
+function BottomNav({page,goto}){
+  return <nav className="bottom-nav">{[{k:"dashboard",label:"Dashboard",icon:Ic.dashboard},{k:"notes",label:"Notes",icon:Ic.notes},{k:"market",label:"Market",icon:Ic.market}].map(it=><button key={it.k} className={`bn-item ${page===it.k?"active":""}`} onClick={()=>goto(it.k)}><span className="bn-ic-wrap"><it.icon width="17" height="17"/></span>{it.label}</button>)}</nav>;
+}
+function Topbar({page,userName,onSignOut}){
+  return(
+    <div className="topbar">
+      <div className="crumb">Career Track <span style={{color:"#D5D2C9",margin:"0 6px"}}>/</span><b>{{dashboard:"Dashboard",notes:"Notes",market:"Market Analysis"}[page]}</b></div>
+      <div className="spacer"></div>
+      <span className="pill"><span className="dot"></span> Synced</span>
+      <span className="pill" style={{background:"transparent",cursor:"pointer"}} onClick={onSignOut}>
+        <span style={{width:22,height:22,borderRadius:999,background:"linear-gradient(135deg,oklch(0.55 0.14 270),oklch(0.6 0.1 195))",color:"#fff",display:"grid",placeItems:"center",fontSize:10.5,fontWeight:700}}>{(userName||"?").slice(0,2).toUpperCase()}</span>
+        {userName} · Sign out
+      </span>
+    </div>
+  );
+}
+
+/* ── Root App ── */
+function App(){
+  const [user,setUser]=React.useState(undefined);
+  const [ready,setReady]=React.useState(false);
+  const [page,setPage]=React.useState("dashboard");
+  const [sprints,setSprintsRaw]=React.useState(SEED_SPRINTS);
+  const [csid,setCsidRaw]=React.useState(SEED_SPRINTS[0].id);
+  const [notes,setNotesRaw]=React.useState(SEED_NOTES);
+  const [targets,setTargetsRaw]=React.useState(SEED_TARGETS);
+  const [market,setMarketRaw]=React.useState(SEED_MARKET);
+  const [toast,setToast]=React.useState("");
+  const DB=firebase.firestore().collection("tracker").doc("main");
+
+  React.useEffect(()=>{
+    return firebase.auth().onAuthStateChanged(u=>{
+      console.log("auth:",u?u.email:"signed out");
+      setUser(u||null);
+    });
+  },[]);
+
+  React.useEffect(()=>{
+    if(!user)return;
+    DB.get().then(snap=>{
+      if(!snap.exists){
+        DB.set({sprints:SEED_SPRINTS,csid:SEED_SPRINTS[0].id,notes:SEED_NOTES,market:SEED_MARKET,targets:SEED_TARGETS})
+          .then(()=>setReady(true));
+      } else {
+        const d=snap.data();
+        if(d.sprints)setSprintsRaw(d.sprints);
+        if(d.csid)setCsidRaw(d.csid);
+        if(d.notes)setNotesRaw(d.notes);
+        if(d.market)setMarketRaw(d.market);
+        if(d.targets)setTargetsRaw(d.targets);
+        setReady(true);
+      }
+    }).catch(e=>console.error("load error",e));
+  },[user]);
+
+  function save(k,v){if(ready)DB.update({[k]:v}).catch(e=>console.error("save error",e));}
+  function setSprints(u){setSprintsRaw(p=>{const n=typeof u==="function"?u(p):u;save("sprints",n);return n;});}
+  function setCurrentSprintId(id){setCsidRaw(id);save("csid",id);}
+  function setMarket(u){setMarketRaw(p=>{const n=typeof u==="function"?u(p):u;save("market",n);return n;});}
+  function setTargets(u){setTargetsRaw(p=>{const n=typeof u==="function"?u(p):u;save("targets",n);return n;});}
+  function setNotes(u){setNotesRaw(p=>{const n=typeof u==="function"?u(p):u;save("notes",n);return n;});}
+  function addNote(note){setNotesRaw(p=>{const n=[note,...p];save("notes",n);return n;});flash("Note saved");}
+  function flash(m){setToast(m);setTimeout(()=>setToast(""),2400);}
+  function goto(p){setPage(p);window.scrollTo({top:0,behavior:"smooth"});}
+
+  if(user===undefined)return null;
+  if(user===null)return <LoginPage/>;
+  const uname=USER_DISPLAY[user.email]||user.email;
+  return(
+    <div className="app">
+      <Sidebar page={page} goto={goto} sprints={sprints} csid={csid} noteCount={notes.length} targets={targets}/>
+      <div className="main">
+        <Topbar page={page} userName={uname} onSignOut={()=>firebase.auth().signOut()}/>
+        <div className="page">
+          {page==="dashboard"&&<Dashboard sprints={sprints} setSprints={setSprints} currentSprintId={csid} setCurrentSprintId={setCurrentSprintId} notes={notes} addNote={addNote} market={market} setMarket={setMarket} targets={targets} setTargets={setTargets}/>}
+          {page==="notes"&&<NotesPage notes={notes} setNotes={setNotes}/>}
+          {page==="market"&&<MarketPage market={market} setMarket={setMarket}/>}
+        </div>
+      </div>
+      <BottomNav page={page} goto={goto}/>
+      {toast&&<div className="toast"><Ic.check width="14" height="14"/>{toast}</div>}
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
